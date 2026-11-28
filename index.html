@@ -151,6 +151,15 @@
                     operators, geographic regions, and measurement rounds.
                 </p>
 
+                <h3 id="measurement-processing">Measurement processing</h3>
+                <p>
+                    Within each country, address family and round, we count an IP address as confirmed once
+                    if at least one handshake succeeds. We use one successful connection per confirmed IP
+                    to describe negotiated features so repeated attempts do not give one address extra weight.
+                    The <a href="https://github.com/quic-vn/QUICMap/blob/a9f31392a08079fa8f176e106e26291c6e932e66/docs/measurement-processing.md">measurement processing guide</a>
+                    documents hostname inputs, handshake criteria, record selection and how missing
+                    transport-parameter evidence is handled.
+                </p>
                 <p>
                     Project repository:
                     <a href="https://github.com/quic-vn/QUICMap" target="_blank" rel="noopener">
