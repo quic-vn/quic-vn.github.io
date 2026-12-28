@@ -1,0 +1,71 @@
+round,address_family,province,confirmed_ips,source
+2026-04,ipv4,Ha Noi,7799,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Ho Chi Minh,2907,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Da Nang,282,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Gia Lai,234,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Ha Tinh,39,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Ninh Binh,23,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Dong Nai,22,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Can Tho,17,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Quang Ngai,16,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Cao Bang,13,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Thanh Hoa,13,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Hue,12,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Bac Ninh,11,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Dak Lak,11,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Nghe An,11,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Dien Bien,9,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,An Giang,7,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Hai Phong,7,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Quang Tri,6,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Khanh Hoa,3,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Phu Tho,3,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Thai Nguyen,3,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Hung Yen,2,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Quang Ninh,2,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Vinh Long,2,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Ca Mau,1,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Dong Thap,1,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Lam Dong,1,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Tuyen Quang,1,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Lai Chau,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Lang Son,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Lao Cai,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Son La,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,Tay Ninh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Ho Chi Minh,2710,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Ha Noi,469,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Cao Bang,308,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Hue,1,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,An Giang,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Bac Ninh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Ca Mau,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Can Tho,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Da Nang,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Dak Lak,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Dien Bien,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Dong Nai,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Dong Thap,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Gia Lai,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Ha Tinh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Hai Phong,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Hung Yen,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Khanh Hoa,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Lai Chau,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Lam Dong,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Lang Son,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Lao Cai,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Nghe An,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Ninh Binh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Phu Tho,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Quang Ngai,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Quang Ninh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Quang Tri,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Son La,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Tay Ninh,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Thai Nguyen,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Thanh Hoa,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Tuyen Quang,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv6,Vinh Long,0,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,(unmapped province label),17,QUICMap statistics/vietnam_geo_distribution.csv
+2026-04,ipv4,(missing metadata),23,QUICMap statistics/vietnam_geo_distribution.csv

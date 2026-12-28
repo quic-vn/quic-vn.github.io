@@ -77,6 +77,7 @@
         }
     </style>
 
+    <style>.leaflet-container { background: #d9e7ed; }</style>
 </head>
 
 <body>
@@ -106,24 +107,6 @@
 
 
 
-    var tile_layer_2a6a9ff8e85a016aef464392d33ba2eb = L.tileLayer(
-        "https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",
-        {
-            "minZoom": 0,
-            "maxZoom": 20,
-            "maxNativeZoom": 20,
-            "noWrap": false,
-            "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors \u0026copy; \u003ca href=\"https://carto.com/attributions\"\u003eCARTO\u003c/a\u003e",
-            "subdomains": "abcd",
-            "detectRetina": false,
-            "tms": false,
-            "opacity": 1,
-        }
-
-    );
-
-
-    tile_layer_2a6a9ff8e85a016aef464392d33ba2eb.addTo(map_f0d90905d379e1f6a092ce116991ed6c);
 
 
     var choropleth_96ef4b0cb93735b21ba33193a69c821d = L.featureGroup(

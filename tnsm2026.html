@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TNSM - Observing HTTP/3-Over-QUIC Handshakes Across ASEAN</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="components.js"></script>
+    <style>
+        .table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+        .data-table { width: 100%; border-collapse: collapse; background: white; }
+        .data-table th, .data-table td { padding: 0.7rem 0.9rem; border-bottom: 1px solid #e6edf1; text-align: right; }
+        .data-table th:first-child, .data-table td:first-child { text-align: left; }
+        .data-table th { background: #f1f5f8; color: var(--primary-color); }
+        .citation { background: #f6f8fa; border: 1px solid #e1e4e8; border-radius: 6px; padding: 1rem; overflow-x: auto; font-size: 0.9rem; line-height: 1.5; }
+    </style>
+</head>
+
+<body>
+    <div id="navbar-placeholder"></div>
+
+    <header class="hero">
+        <h1>TNSM'26 - Observing HTTP/3-Over-QUIC Handshakes Across ASEAN: An IP-Level Measurement and a Longitudinal
+            Vietnam Case Study</h1>
+        <p>by
+            <a href="https://nguyenthanhtrungbkhn.github.io/">Thanh Trung Nguyen</a>, <a
+                href="https://ai4life.hust.edu.vn/lenp/">Phi Le Nguyen</a>, <a
+                href="https://www.s-lab.nd.chiba-u.jp/nguyen">Kien Nguyen</a>
+        </p>
+    </header>
+
+    <section id="tnsm" class="container">
+        <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+            This study measures which IP addresses complete an HTTP/3-over-QUIC handshake on UDP/443 across all eleven
+            ASEAN member states, and follows Vietnam over repeated rounds from January 2025 to August 2026. The April
+            2026 regional round covers an IPv4 frame of 86.6 million addresses and an IPv6 hitlist of 1.09 million
+            addresses.
+        </p>
+        <p style="font-size: 1.1rem; margin-bottom: 3rem;">
+            Full details are available in our <a href="https://doi.org/10.1109/TNSM.2026.3761893">paper</a>, published
+            in IEEE Transactions on Network and Service Management. It extends our earlier <a
+                href="methodology.html">ComEX'25 study</a> of Vietnam.
+        </p>
+
+        <div class="method-section">
+            <h2>Construction of the Dataset</h2>
+            <p>
+                IPv4 targets come from the address blocks that APNIC records as delegated to each country. Exhaustive
+                IPv6 scanning is infeasible, so IPv6 targets come from a public hitlist filtered by country-level
+                allocations. The two address families are therefore reported separately.
+            </p>
+            <p>
+                Our open-source framework, <a href="https://github.com/quic-vn/QUICMap">QUICMap</a>, selects responsive
+                targets with ZMap, adds candidate hostnames from reverse DNS, CZDS zone files and the Tranco list, and
+                attempts a full handshake with QScanner. An address counts as confirmed once if at least one handshake
+                succeeds.
+            </p>
+        </div>
+
+        <div class="method-section">
+            <h2>Interactive Map of ASEAN, April 2026</h2>
+            <p>The maps show confirmed IP addresses per country in the April 2026 round used in the paper.
+                <a href="asean_quic_enabled_heatmap_ipv4_ipv6.html" target="_blank" rel="noopener">Open full screen</a>
+            </p>
+            <iframe src="asean_quic_enabled_heatmap_ipv4_ipv6.html"
+                title="ASEAN QUIC deployment maps, April 2026: IPv4 and IPv6" loading="lazy"
+                style="height:1150px"></iframe>
+        </div>
+
+        <div class="method-section">
+            <h2>Result Overview</h2>
+            <p>ASEAN, April 2026</p>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">58,318</span>
+                    <span class="stat-label">Confirmed IPv4</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">10,845</span>
+                    <span class="stat-label">Confirmed IPv6</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">79.2%</span>
+                    <span class="stat-label">IPv4 in top 3 countries</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">97.5%</span>
+                    <span class="stat-label">IPv4 using QUIC v1</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="method-section">
+            <h2>Vietnam by Measurement Round</h2>
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr><th>Round</th><th>Confirmed IPv4</th><th>Confirmed IPv6 (hitlist)</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Jan 2025</td><td>8,337</td><td>Not measured</td></tr>
+                        <tr><td>Oct 2025</td><td>10,279</td><td>Not measured</td></tr>
+                        <tr><td>Feb 2026</td><td>10,595</td><td>3,377</td></tr>
+                        <tr><td>Apr 2026</td><td>11,498</td><td>3,488</td></tr>
+                        <tr><td>Jun 2026</td><td>11,332</td><td>3,368</td></tr>
+                        <tr><td>Aug 2026</td><td>9,267</td><td>3,357</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>
+                Round totals depend on which addresses were attempted. From June to August 2026 the IPv4 total fell by
+                2,065, yet confirmations rose by 306 among the addresses attempted in both rounds.
+            </p>
+        </div>
+
+        <div class="method-section">
+            <h2>Detailed Analysis</h2>
+        </div>
+
+        <div class="results-detail">
+            <div class="detail-item">
+                <h3>Distribution across countries</h3>
+                <p>Singapore (<strong>21,419</strong>), Indonesia (<strong>13,284</strong>) and Vietnam
+                    (<strong>11,498</strong>) have the most confirmed IPv4 addresses. Relative to the size of its
+                    delegated address space, Myanmar ranks first at 0.160%.</p>
+            </div>
+
+            <div class="detail-item">
+                <h3>QUIC version and HTTP/3</h3>
+                <p>QUIC version 1 was negotiated by <strong>97.5%</strong> of confirmed IPv4 addresses and by all
+                    confirmed IPv6 addresses. HTTP/3 (<code>h3</code>) was negotiated by 97.5% and 99.99%. Another 1,455
+                    IPv4 addresses still negotiated draft-29.</p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Networks in Vietnam</h3>
+                <p>AS7552 (Viettel), AS45899 (VNPT) and AS18403 (FPT Telecom) account for <strong>63.6%</strong> of
+                    confirmed IPv4 and <strong>92.4%</strong> of confirmed IPv6 addresses in April 2026.</p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Locations in Vietnam</h3>
+                <p>Ha Noi and Ho Chi Minh City together account for <strong>93.1%</strong> of confirmed IPv4 addresses.
+                    These are labels from a commercial geolocation database, not verified server locations.</p>
+            </div>
+
+            <div class="detail-item">
+                <h3>Failed handshakes</h3>
+                <p>Timeouts make up <strong>86.7%</strong> of failed IPv4 attempts across ASEAN, so UDP/443 reachability
+                    is a practical first check for operators.</p>
+            </div>
+
+            <div class="detail-item">
+                <h3>How to read these numbers</h3>
+                <p>The counts describe addresses that completed a handshake with our scanner from a single vantage
+                    point. They are not estimates of national QUIC adoption and do not identify distinct websites or
+                    servers.</p>
+            </div>
+        </div>
+
+        <div class="method-section" style="margin-top: 3rem;">
+            <h2>Data and Code</h2>
+            <p>
+                <a href="index.html#measurement-data">Measurement counts (CSV)</a> &middot;
+                <a href="index.html#metadata-2026">Operator, province and city mapping files</a> &middot;
+                <a href="https://github.com/quic-vn/QUICMap">QUICMap source code</a>
+            </p>
+        </div>
+
+        <div class="method-section">
+            <h2>Funding</h2>
+            <p>This research is funded by the Vietnam National Foundation for Science and Technology Development
+                (NAFOSTED), grant NAFOSTED-TT-NCU-DL-2026-008. It was partly supported by the Chiba University Open
+                Recruitment for International Exchange Program and by Hanoi University of Science and Technology (HUST),
+                grant T2024-TD-002.</p>
+        </div>
+
+        <div class="method-section">
+            <h2>Citation</h2>
+            <pre class="citation">@article{nguyen2027observing,
+  author  = {Nguyen, Thanh Trung and Nguyen, Phi Le and Nguyen, Kien},
+  title   = {Observing {HTTP/3-Over-QUIC} Handshakes Across {ASEAN}: An {IP}-Level
+             Measurement and a Longitudinal {Vietnam} Case Study},
+  journal = {IEEE Transactions on Network and Service Management},
+  volume  = {24},
+  pages   = {758--769},
+  year    = {2027},
+  doi     = {10.1109/TNSM.2026.3761893}
+}</pre>
+        </div>
+    </section>
+
+    <div id="footer-placeholder"></div>
+</body>
+
+</html>

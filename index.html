@@ -25,12 +25,13 @@
                     </svg>
                 </button>
 
-                <a href="index.html" class="navbar-brand">QUIC Vietnam</a>
+                <a href="index.html" class="navbar-brand">QUICMap</a>
 
                 <div class="nav-links desktop-only">
                     <a href="index.html" class="active">Home</a>
                     <a href="#map">Map</a>
                     <a href="methodology.html">ComEX'25</a>
+                    <a href="tnsm2026.html">TNSM'26</a>
                     <a href="authors.html">About us</a>
                 </div>
             </div>
@@ -44,6 +45,7 @@
                     <a href="index.html" class="active">Home</a>
                     <a href="#map">Map</a>
                     <a href="methodology.html">ComEX'25</a>
+                    <a href="tnsm2026.html">TNSM'26</a>
                     <a href="authors.html">About us</a>
                     <div class="sidebar-divider"></div>
                 </div>
@@ -80,10 +82,14 @@
             <div class="section-heading">
                 <span class="section-label">ASEAN</span>
                 <h2 class="section-title">Regional QUIC Deployment Map</h2>
-                <p>Separate IPv4 and IPv6 maps show confirmed QUIC handshake counts in the April 2026 measurements. Country associations describe the measured sample, not independently verified server locations or national adoption.</p>
+                <p>Separate IPv4 and IPv6 maps show the number of IP addresses with a confirmed QUIC handshake in the December 2026 and April 2026 rounds.</p>
             </div>
-            <p><a href="asean_quic_enabled_heatmap_ipv4_ipv6.html" target="_blank" rel="noopener">Open the IPv4 and IPv6 maps full screen</a></p>
-            <iframe src="asean_quic_enabled_heatmap_ipv4_ipv6.html" title="ASEAN QUIC deployment maps: IPv4 and IPv6" loading="lazy" style="height:1150px"></iframe>
+            <div class="ip-switch" aria-label="Measurement round selector">
+                <button class="ip-switch-btn active" type="button" data-asean-map="asean_quic_enabled_heatmap_ipv4_ipv6_2026-12.html">Dec 2026</button>
+                <button class="ip-switch-btn" type="button" data-asean-map="asean_quic_enabled_heatmap_ipv4_ipv6.html">Apr 2026</button>
+            </div>
+            <p><a id="aseanMapLink" href="asean_quic_enabled_heatmap_ipv4_ipv6_2026-12.html" target="_blank" rel="noopener">Open the IPv4 and IPv6 maps full screen</a></p>
+            <iframe id="aseanMapFrame" src="asean_quic_enabled_heatmap_ipv4_ipv6_2026-12.html" title="ASEAN QUIC deployment maps: IPv4 and IPv6" loading="lazy" style="height:1150px"></iframe>
         </section>
 
         <section id="deployment-chart" class="container">
@@ -91,7 +97,7 @@
                 <span class="section-label">Vietnam</span>
                 <h2 class="section-title">QUIC Deployment Timeline</h2>
                 <p id="chartDescription">
-                    The chart below illustrates the growth of QUIC-enabled IPv4 addresses in Vietnam.
+                    The chart below shows QUIC-enabled IPv4 addresses in Vietnam by measurement round. Totals also depend on which addresses were attempted in each round. The December 2026 round used a different vantage point and scanner settings, so differences from earlier rounds may partly reflect the measurement setup.
                 </p>
             </div>
 
@@ -110,10 +116,21 @@
                 <span class="section-label">Vietnam</span>
                 <h2 class="section-title">Interactive QUIC Deployment Map</h2>
                 <p>
-                    The map visualizes the geographic and AS-level distribution of QUIC-enabled servers across Vietnam.
+                    The map shows QUIC-enabled IPv4 and IPv6 addresses by province in the April 2026 round. Provinces are labels from a commercial geolocation database, not verified server locations.
                 </p>
             </div>
-            <iframe src="visualization_34provinces.html" title="Vietnam QUIC deployment map"></iframe>
+            <iframe src="vietnam_quic_provinces_2026-04.html" title="Vietnam QUIC deployment map"></iframe>
+        </section>
+
+        <section id="measurement-data" class="container">
+            <div class="section-heading"><span class="section-label">Open data</span><h2 class="section-title">Download Measurement Data</h2>
+                <p>Counts of IP addresses with a confirmed QUIC handshake. Rounds up to August 2026 follow our <a href="tnsm2026.html">TNSM paper</a>.</p></div>
+            <ul>
+                <li><a href="data/measurements/asean_confirmed_by_country.csv" download>ASEAN by country, April and December 2026 (CSV)</a></li>
+                <li><a href="data/measurements/vietnam_confirmed_by_round.csv" download>Vietnam by round, January 2025 to December 2026 (CSV)</a></li>
+                <li><a href="data/measurements/vietnam_confirmed_by_province_2026-04.csv" download>Vietnam by province, April 2026 (CSV)</a></li>
+            </ul>
+            <p>Read the <a href="https://github.com/quic-vn/quic-vn.github.io/blob/main/data/measurements/README.md">data notes</a> before comparing rounds.</p>
         </section>
 
         <section id="metadata-2026" class="container">
@@ -188,15 +205,30 @@
             </div>
         </section>
 
+        <section id="scanning-info" class="container">
+            <div class="section-heading">
+                <span class="section-label">Network operators</span>
+                <h2 class="section-title">Scanning Information and Opt-Out</h2>
+                <p>If you saw traffic from our scanner, this section explains what it is and how to stop it.</p>
+            </div>
+            <ul>
+                <li><strong>Purpose:</strong> academic research on QUIC and HTTP/3 deployment in the eleven ASEAN member states.</li>
+                <li><strong>Traffic:</strong> probes to UDP/443, and to TCP/443 for IPv4, in randomized order at up to 3,000 packets per second (IPv4) or 1,000 (IPv6) across all destinations. Selected addresses then receive QUIC handshake attempts, sometimes one for each known hostname.</li>
+                <li><strong>Data collected:</strong> protocol responses and handshake metadata, such as QUIC version, TLS parameters and server certificates. We do not collect end-user traffic, log in to systems or test for vulnerabilities.</li>
+            </ul>
+            <p><strong>To opt out or report a problem,</strong> send the IP addresses or prefixes concerned to the contacts in <a href="#about-us">About Us</a>. We will exclude them from future rounds.</p>
+        </section>
+
     <section id="project-info" class="container">
             
     <div class="two-column-grid">
         <div class="info-column">
             <h2>Updates</h2>
             <ul class="info-list">
-                <li><span class="badge">New</span> <strong>Oct 2026:</strong> Added <a href="#metadata-2026">ASN-to-operator dictionaries, province and city mappings, and metadata provenance files</a> for the Vietnam analysis.</li>
-                <li><span class="badge">New</span> <strong>Oct 2026:</strong> Updated the <a href="#asean-map">ASEAN regional visualization</a> with separate IPv4 and IPv6 maps.</li>
-                <li><strong>Apr 2026:</strong> Completed the latest Vietnam QUIC measurement round.</li>
+                <li><span class="badge">New</span> <strong>Dec 2026:</strong> Published our <a href="tnsm2026.html">ASEAN measurement study</a> in IEEE TNSM, added the December 2026 round to the <a href="#asean-map">ASEAN maps</a> and <a href="#deployment-chart">Vietnam timeline</a>, updated the <a href="#map">Vietnam province map</a>, and added <a href="#measurement-data">CSV downloads</a> and <a href="#scanning-info">scanning and opt-out information</a>.</li>
+                <li><strong>Oct 2026:</strong> Added <a href="#metadata-2026">ASN-to-operator dictionaries, province and city mappings, and metadata provenance files</a> for the Vietnam analysis.</li>
+                <li><strong>Oct 2026:</strong> Updated the <a href="#asean-map">ASEAN regional visualization</a> with separate IPv4 and IPv6 maps.</li>
+                <li><strong>Apr 2026:</strong> Completed a Vietnam QUIC measurement round.</li>
                 <li><strong>Feb 2026:</strong> Updated Vietnam IPv4 and IPv6 QUIC deployment statistics.</li>
                 <li><strong>Oct 2025:</strong> Completed a longitudinal data update scan for Vietnam.</li>
                 <li><strong>Feb 2025:</strong> Completed the first large-scale Vietnam IPv4 QUIC measurement round.</li>
@@ -230,10 +262,10 @@
         </div>
     </div>
 
-    <div class="content-section">
+    <div class="content-section" id="about-us">
         <h2>About Us</h2>
         <p>
-            For questions about QUICMap, measurement data, or related research:
+            For questions about QUICMap, measurement data, or related research, and for scanning opt-out requests or problem reports:
         </p>
         <p>
             <strong>Nguyen Thanh Trung, PhD, Phenikaa University (Vietnam).</strong><br>
@@ -255,7 +287,7 @@
 
     <div id="footer-placeholder">
         <footer>
-            <p>&copy; 2025 QUIC Vietnam &middot; Funded by JSPS &amp; VINIF &middot; Hosted on GitHub Pages</p>
+            <p>&copy; 2025&ndash;2026 QUICMap &middot; Funded by JSPS, VINIF, NAFOSTED, Chiba University and HUST &middot; Hosted on GitHub Pages &middot; <a href="index.html#scanning-info">Scanning information and opt-out</a></p>
         </footer>
     </div>
     <script src="chart.js"></script>
@@ -277,6 +309,15 @@
                 sidebarOverlay.classList.remove("active");
                 document.body.style.overflow = "";
             }
+
+            const mapButtons = document.querySelectorAll("[data-asean-map]");
+            mapButtons.forEach(function (button) {
+                button.addEventListener("click", function () {
+                    document.getElementById("aseanMapFrame").src = button.dataset.aseanMap;
+                    document.getElementById("aseanMapLink").href = button.dataset.aseanMap;
+                    mapButtons.forEach(function (b) { b.classList.toggle("active", b === button); });
+                });
+            });
 
             if (mobileMenuBtn) mobileMenuBtn.addEventListener("click", openSidebar);
             if (closeSidebarBtn) closeSidebarBtn.addEventListener("click", closeSidebar);

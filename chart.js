@@ -3,32 +3,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // --- Data ---
     const ipv4Data = {
-        labels: ['Jan 2025', 'Oct 2025', 'Feb 2026', 'Apr 2026'],
+        labels: ['Jan 2025', 'Oct 2025', 'Feb 2026', 'Apr 2026', 'Jun 2026', 'Aug 2026', 'Dec 2026'],
         bar: {
             label: 'QUIC-enabled IPv4 Addresses',
-            data: [8337, 10279, 10595, 11498],
+            data: [8337, 10279, 10595, 11498, 11332, 9267, 13676],
         },
         line: {
             label: 'Percentage of Total IPv4 enabled QUIC (%)',
-            data: [0.051, 0.062, 0.064, 0.070], //total IPv4 addresses: 16,486,192 (2^24)
+            data: [0.051, 0.062, 0.064, 0.070, 0.069, 0.056, 0.083], // IPv4 address frame: 16,486,912
         },
         yAxisLabel: 'Number of Addresses',
-        chartTitle: 'Growth of QUIC Adoption in Vietnam (IPv4)',
+        chartTitle: 'QUIC-enabled IPv4 Addresses in Vietnam by Round',
     };
 
-    // IPv6: Jan 2025 & Oct 2025 = no stats (null), Feb 2026 = 3518
+    // IPv6: Jan 2025 & Oct 2025 = no stats (null), first measured in Feb 2026
     const ipv6Data = {
-        labels: ['Jan 2025', 'Oct 2025', 'Feb 2026', 'Apr 2026'],
+        labels: ['Jan 2025', 'Oct 2025', 'Feb 2026', 'Apr 2026', 'Jun 2026', 'Aug 2026', 'Dec 2026'],
         bar: {
             label: 'QUIC-enabled IPv6 Addresses (hitlist)',
-            data: [null, null, 3377, 3488],
+            data: [null, null, 3377, 3488, 3368, 3357, 3301],
         },
         line: {
             label: 'Percentage of Total IPv6 enabled QUIC (%)',
-            data: [null, null, 0.395, 0.408], // 3377 / 856000 * 100 ≈ 0.3944%, 3488 / 856000 * 100 ≈ 0.4075%
+            data: [null, null, 0.378, 0.391, 0.377, 0.376, 0.370], // share of the 892,643-address IPv6 hitlist
         },
         yAxisLabel: 'Number of Addresses',
-        chartTitle: 'Growth of QUIC Adoption in Vietnam (IPv6)',
+        chartTitle: 'QUIC-enabled IPv6 Addresses in Vietnam by Round',
     };
 
     let currentMode = 'ipv4'; // 'ipv4' | 'ipv6'
@@ -291,7 +291,7 @@ document.addEventListener('DOMContentLoaded', function () {
         chart.options.plugins.title.text = d.chartTitle;
         if (mode === 'ipv6') {
             chart.options.plugins.sampleSizeBadge.display = true;
-            chart.options.plugins.sampleSizeBadge.total = '891,685';
+            chart.options.plugins.sampleSizeBadge.total = '892,643';
         } else {
             chart.options.plugins.sampleSizeBadge.display = false;
         }
@@ -321,9 +321,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Update description text
         if (chartDescription) {
             if (mode === 'ipv4') {
-                chartDescription.textContent = 'The chart below illustrates the growth of QUIC-enabled IPv4 addresses in Vietnam.';
+                chartDescription.textContent = 'The chart below shows QUIC-enabled IPv4 addresses in Vietnam by measurement round. Totals also depend on which addresses were attempted in each round. The December 2026 round used a different vantage point and scanner settings, so differences from earlier rounds may partly reflect the measurement setup.';
             } else {
-                chartDescription.textContent = 'The chart below illustrates the growth of QUIC-enabled IPv6 addresses in Vietnam.';
+                chartDescription.textContent = 'The chart below shows QUIC-enabled IPv6 addresses in Vietnam by measurement round. Totals also depend on which addresses were attempted in each round. The December 2026 round used a different vantage point and scanner settings, so differences from earlier rounds may partly reflect the measurement setup.';
             }
         }
 

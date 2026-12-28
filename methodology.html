@@ -25,8 +25,8 @@
     <section id="methodology" class="container">
         <p style="font-size: 1.1rem; margin-bottom: 3rem;">
             This project presents the first large-scale analysis of QUIC protocol deployment across Vietnam.
-            Using tools like ZMap <a href="#ref-7">[Durumeric et al., 2013]</a>, ZDNS, and QScanner <a
-                href="#ref-3">[Zirngibl et al., 2024]</a>, we scanned over 16 million IPv4 addresses (sourced from <a
+            Using tools like ZMap <a href="index.html#ref-3">[Durumeric et al., 2013]</a>, ZDNS, and QScanner <a
+                href="index.html#ref-5">[Zirngibl et al., 2024]</a>, we scanned over 16 million IPv4 addresses (sourced from <a
                 href="https://vnnic.vn/" target="_blank"
                 style="color: var(--accent-color); text-decoration: underline;">VNNIC</a>) to assess QUIC adoption and
             visualize its distribution geographically.
@@ -49,7 +49,7 @@
                 rely on <a href="https://doi.org/10.17487/RFC9000">RFC 9000</a> <a href="index.html#ref-1">[RFC
                     9000]</a> to verify compliance with the standardized IETF QUIC protocol, distinguishing it from
                 legacy versions like gQUIC. This distinction is critical as early deployments <a
-                    href="index.html#ref-2">[Zirngibl et al., 2021]</a> often differ significantly from the final
+                    href="https://doi.org/10.1145/3487552.3487826">[Zirngibl et al., 2021]</a> often differ significantly from the final
                 standard.
             </p>
         </div>
@@ -74,7 +74,7 @@
                     <a href="https://zmap.io" target="_blank" class="method-btn">Visit tool page</a>
                 </div>
                 <p>
-                    <a href="https://zmap.io">ZMap</a> <a href="index.html#ref-7">[Durumeric et al., 2013]</a> is a fast
+                    <a href="https://zmap.io">ZMap</a> <a href="index.html#ref-3">[Durumeric et al., 2013]</a> is a fast
                     single-packet network scanner designed for Internet-wide network surveys. We utilized ZMap to
                     perform the initial discovery phase, scanning approximately 16 million IPv4 addresses.
                 </p>
@@ -110,14 +110,14 @@
                 <p>
                     For the detailed protocol analysis, we deployed <a
                         href="https://github.com/tumi8/qscanner">QScanner</a>, a specialized tool developed for
-                    identifying QUIC deployments <a href="index.html#ref-3">[Zirngibl et al., 2024]</a>. Unlike simple
+                    identifying QUIC deployments <a href="index.html#ref-5">[Zirngibl et al., 2024]</a>. Unlike simple
                     port scanners, QScanner performs a full cryptographic handshake.
                 </p>
                 <p>
                     It negotiates QUIC versions, verifies TLS 1.3 parameters, and extracts certificate chains. This
                     allows us to confirm that a server is not just listening on port 443 but is correctly speaking the
                     QUIC protocol. We also use it to detect support for advanced features like Connection Migration <a
-                        href="index.html#ref-8">[Buchet & Pelsser, 2025]</a>.
+                        href="https://doi.org/10.1145/3727063.3727066">[Buchet & Pelsser, 2025]</a>.
                 </p>
             </div> -->
 
@@ -133,8 +133,8 @@
                 </p>
                 <p>
                     The dataset covers over 16 million IPv4 addresses. We cross-reference this with other ranking
-                    methodologies like <a href="https://tranco-list.eu">Tranco</a> <a href="index.html#ref-9">[Le Pochat
-                        et al., 2019]</a> and traffic reports <a href="index.html#ref-5">[e-Conomy SEA 2024]</a> to
+                    methodologies like <a href="https://tranco-list.eu">Tranco</a> <a href="https://tranco-list.eu">[Le Pochat
+                        et al., 2019]</a> and traffic reports [e-Conomy SEA 2024] to
                     ensure our study reflects the most relevant and active portions of the local network ecosystem.
                 </p>
             </div>
@@ -217,7 +217,7 @@
 
             <div class="detail-item">
                 <h3>69.4% Server-supported (Connection Migration)</h3>
-                <p>This figure refers to <strong>Connection Migration</strong> <a href="index.html#ref-8">[Buchet &
+                <p>This figure refers to <strong>Connection Migration</strong> <a href="https://doi.org/10.1145/3727063.3727066">[Buchet &
                         Pelsser, 2025]</a>, a key feature of QUIC that allows a connection to survive changes in the
                     client's IP address (e.g., switching from Wi-Fi to 4G). <strong>69.4%</strong> of servers
                     support
